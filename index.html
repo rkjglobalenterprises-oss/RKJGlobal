@@ -244,7 +244,6 @@
       z-index: 0;
     }
 
-    /* Replace "RKJ_Background_1.jpg" with your actual uploaded file name */
     .hero-bg-img {
       position: absolute;
       inset: 0;
@@ -265,9 +264,9 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(13,13,13,0.45) 0%,
-        rgba(13,13,13,0.3) 40%,
-        rgba(13,13,13,0.75) 85%,
+        rgba(13,13,13,0.2) 0%,
+        rgba(13,13,13,0.05) 40%,
+        rgba(13,13,13,0.55) 85%,
         rgba(13,13,13,1) 100%
       );
     }
@@ -277,7 +276,39 @@
       z-index: 2;
       max-width: 850px;
       padding: 0 2rem;
+      margin-top: 44vh;
       animation: heroFadeUp 1.2s ease forwards;
+    }
+
+    /* The company name and tagline are part of the background image,
+       so the page heading is kept for search engines and screen readers only */
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+
+    /* Tall or narrow screens: show the whole image as a banner so its text isn't cropped */
+    @media (max-aspect-ratio: 5/4) {
+      .hero {
+        height: auto;
+        min-height: 0;
+        flex-direction: column;
+        padding: 76px 0 3.5rem;
+      }
+      .hero-bg {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        aspect-ratio: 1344 / 768;
+        overflow: hidden;
+      }
+      .hero-bg-img { animation: none; transform: none; }
+      .hero-overlay { background: linear-gradient(to bottom, transparent 75%, rgba(13,13,13,1) 100%); }
+      .hero-content { margin-top: 2.5rem; }
+      .hero .hero-scroll { display: none; }
     }
 
     @keyframes heroFadeUp {
@@ -1082,11 +1113,7 @@
       <div class="hero-overlay"></div>
     </div>
     <div class="hero-content">
-      <p class="hero-eyebrow">Pioneering the Future of Enterprise Intelligence</p>
-      <h1 class="hero-title">
-        RKJ <span>Global</span><br>Enterprises
-      </h1>
-      <p class="hero-tagline">Custom AI optimized solutions for business, leadership, and data.</p>
+      <h1 class="visually-hidden">RKJ Global Enterprises: Custom AI optimized solutions for business, leadership, and data.</h1>
       <div class="hero-actions">
         <a href="#services" class="btn btn-gold">Explore Services</a>
         <a href="#contact" class="btn btn-outline">Start a Conversation</a>
