@@ -32,7 +32,7 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
     body {
       background: var(--dark);
@@ -129,14 +129,14 @@
       right: 0;
       z-index: 1000;
       padding: 1.2rem 0;
-      transition: background 0.4s ease, padding 0.4s ease;
+      background: var(--dark);
+      border-bottom: 1px solid transparent;
+      transition: padding 0.4s ease, border-color 0.4s ease;
     }
 
     .nav.scrolled {
-      background: rgba(13,13,13,0.96);
-      backdrop-filter: blur(12px);
       padding: 0.8rem 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom-color: var(--border);
     }
 
     .nav-inner {
@@ -567,18 +567,6 @@
       line-height: 1.75;
     }
 
-    .service-coming {
-      display: inline-block;
-      margin-top: 1rem;
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--emerald-bright);
-      border: 1px solid var(--emerald);
-      padding: 0.25rem 0.75rem;
-    }
-
     /* ============================
        WHY US
     ============================ */
@@ -629,15 +617,15 @@
     }
 
     /* ============================
-       AI HIGHLIGHT
+       APP DEVELOPMENT HIGHLIGHT
     ============================ */
-    .ai-section {
+    .app-section {
       background: var(--dark);
       position: relative;
       overflow: hidden;
     }
 
-    .ai-section::before {
+    .app-section::before {
       content: '';
       position: absolute;
       inset: 0;
@@ -647,7 +635,7 @@
       pointer-events: none;
     }
 
-    .ai-inner {
+    .app-inner {
       position: relative;
       z-index: 1;
       border: 1px solid var(--border);
@@ -658,7 +646,7 @@
       align-items: center;
     }
 
-    .ai-inner::before {
+    .app-inner::before {
       content: '';
       position: absolute;
       top: 0;
@@ -668,7 +656,7 @@
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
-    .ai-badge {
+    .app-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
@@ -678,7 +666,7 @@
       margin-bottom: 1.5rem;
     }
 
-    .ai-badge-dot {
+    .app-badge-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -691,7 +679,7 @@
       50% { box-shadow: 0 0 0 6px rgba(0,168,107,0); }
     }
 
-    .ai-badge span {
+    .app-badge span {
       font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.2em;
@@ -699,20 +687,20 @@
       color: var(--emerald-bright);
     }
 
-    .ai-text p {
+    .app-text p {
       font-size: 0.9rem;
       color: var(--text-muted);
       line-height: 1.85;
       margin-bottom: 1rem;
     }
 
-    .ai-features {
+    .app-features {
       display: flex;
       flex-direction: column;
       gap: 1rem;
     }
 
-    .ai-feature {
+    .app-feature {
       display: flex;
       align-items: flex-start;
       gap: 1rem;
@@ -722,16 +710,16 @@
       transition: border-color 0.3s;
     }
 
-    .ai-feature:hover {
+    .app-feature:hover {
       border-color: rgba(0,168,107,0.4);
     }
 
-    .ai-feature-icon {
+    .app-feature-icon {
       font-size: 1.3rem;
       flex-shrink: 0;
     }
 
-    .ai-feature-text h5 {
+    .app-feature-text h5 {
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--gold-pale);
@@ -739,12 +727,23 @@
       letter-spacing: 0.05em;
     }
 
-    .ai-feature-text p {
+    .app-feature-text p {
       font-size: 0.78rem;
       color: var(--text-muted);
       line-height: 1.6;
       margin: 0;
     }
+
+    .app-text a.app-link {
+      color: var(--gold);
+      border-bottom: 1px solid var(--border-bright);
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .app-text a.app-link:hover { color: var(--gold-light); border-color: var(--gold-light); }
+
+    /* Scroll reveal (added by JavaScript, so content stays visible without it) */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
 
     /* ============================
        CONTACT
@@ -977,7 +976,7 @@
     @media (max-width: 900px) {
       .about-grid,
       .contact-grid,
-      .ai-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .app-inner { grid-template-columns: 1fr; gap: 3rem; }
 
       .services-grid { grid-template-columns: 1fr 1fr; }
 
@@ -996,7 +995,7 @@
       .about-stats { grid-template-columns: 1fr 1fr; }
       .form-row { grid-template-columns: 1fr; }
       .footer-top { flex-direction: column; }
-      .ai-inner { padding: 2rem; }
+      .app-inner { padding: 2rem; }
     }
 
     /* ============================
@@ -1055,7 +1054,7 @@
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
-        <li><a href="#ai">AI Initiative</a></li>
+        <li><a href="#apps">App Development</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <a href="#contact" class="nav-cta">Get In Touch</a>
@@ -1070,7 +1069,7 @@
     <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
     <a href="#about" class="mob-link">About</a>
     <a href="#services" class="mob-link">Services</a>
-    <a href="#ai" class="mob-link">AI Initiative</a>
+    <a href="#apps" class="mob-link">App Development</a>
     <a href="#contact" class="mob-link">Contact</a>
   </div>
 
@@ -1104,13 +1103,13 @@
     <div class="marquee-track">
       <!-- Duplicated for seamless loop -->
       <div class="marquee-item">Business Consulting <div class="marquee-dot"></div></div>
-      <div class="marquee-item">Custom AI Infrastructure <div class="marquee-dot"></div></div>
+      <div class="marquee-item">Custom App Development <div class="marquee-dot"></div></div>
       <div class="marquee-item">Leadership Development <div class="marquee-dot"></div></div>
       <div class="marquee-item">Data Analytics &amp; SPC <div class="marquee-dot"></div></div>
       <div class="marquee-item">Systems Optimization <div class="marquee-dot"></div></div>
       <div class="marquee-item">Custom Training Packages <div class="marquee-dot"></div></div>
       <div class="marquee-item">Business Consulting <div class="marquee-dot"></div></div>
-      <div class="marquee-item">Custom AI Infrastructure <div class="marquee-dot"></div></div>
+      <div class="marquee-item">Custom App Development <div class="marquee-dot"></div></div>
       <div class="marquee-item">Leadership Development <div class="marquee-dot"></div></div>
       <div class="marquee-item">Data Analytics &amp; SPC <div class="marquee-dot"></div></div>
       <div class="marquee-item">Systems Optimization <div class="marquee-dot"></div></div>
@@ -1193,10 +1192,9 @@
         </div>
 
         <div class="service-card">
-          <div class="service-icon">🤖</div>
-          <h3 class="service-name">Secure AI Infrastructure</h3>
-          <p class="service-desc">Helping small and mid-size businesses access the full power of artificial intelligence — safely, privately, and without exposing sensitive trade data to public cloud platforms.</p>
-          <div class="service-coming">Coming Soon</div>
+          <div class="service-icon">📱</div>
+          <h3 class="service-name">Custom App Development</h3>
+          <p class="service-desc">Focused mobile and web applications designed around the way your people actually work. We turn proven processes into intuitive tools that save time, reduce errors, and keep your data under your control.</p>
         </div>
 
         <div class="service-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(201,168,76,0.03);">
@@ -1241,8 +1239,8 @@
         <div class="why-card">
           <div class="why-num">04</div>
           <div class="why-body">
-            <h4>AI on Your Terms</h4>
-            <p>We're pioneering secure, private AI infrastructure designed specifically for American manufacturers — so you can harness AI without risking your trade secrets.</p>
+            <h4>Tools Built From Experience</h4>
+            <p>Our applications grow out of decades on the shop floor and in the boardroom — practical, privacy-first software that fits your existing systems instead of forcing you to replace them.</p>
           </div>
         </div>
       </div>
@@ -1250,50 +1248,50 @@
   </section>
 
   <!-- ============================
-       AI INITIATIVE
+       APP DEVELOPMENT
   ============================ -->
-  <section class="section ai-section" id="ai">
+  <section class="section app-section" id="apps">
     <div class="container">
-      <div class="ai-inner">
-        <div class="ai-text">
-          <div class="ai-badge">
-            <div class="ai-badge-dot"></div>
-            <span>Active Initiative</span>
+      <div class="app-inner">
+        <div class="app-text">
+          <div class="app-badge">
+            <div class="app-badge-dot"></div>
+            <span>Featured App: Exec Planner</span>
           </div>
-          <p class="section-label">The Mission</p>
-          <h2 class="section-title">Democratizing AI for American Manufacturers</h2>
+          <p class="section-label">App Development</p>
+          <h2 class="section-title">Software Built for the Way Leaders Work</h2>
           <div class="gold-line"></div>
-          <p>Over 28,000 small and mid-size factories across the Southeast produce the automotive parts, aerospace components, and defense supplies that form the backbone of our economy. Yet today, they have no safe way to use AI without exposing their most valuable trade secrets to public cloud platforms.</p>
-          <p>RKJ Global Enterprises is changing that. We're building <strong style="color:var(--gold-pale);">secure, private AI infrastructure</strong> purpose-built for the manufacturers who cannot afford to compromise.</p>
-          <a href="#contact" class="btn btn-gold" style="margin-top:1rem;">Join the Waitlist</a>
+          <p>Great processes deserve great tools. We design and build custom applications that put your best practices in your team's hands — simple to adopt, reliable in daily use, and shaped by the same pragmatic approach we bring to every consulting engagement.</p>
+          <p>Our flagship app, <strong style="color:var(--gold-pale);">Exec Planner</strong>, brings tasks, appointments, notes, goals, and roles together in one place. Your planner stays on your device, with optional sync to the Google Drive or OneDrive account you control. <a class="app-link" href="exec-planner/privacy/">Read the Exec Planner Privacy Policy</a>.</p>
+          <a href="#contact" class="btn btn-gold" style="margin-top:1rem;">Discuss Your App</a>
         </div>
-        <div class="ai-features">
-          <div class="ai-feature">
-            <div class="ai-feature-icon">🔒</div>
-            <div class="ai-feature-text">
+        <div class="app-features">
+          <div class="app-feature">
+            <div class="app-feature-icon">🎯</div>
+            <div class="app-feature-text">
+              <h5>Purpose-Built</h5>
+              <p>Every app starts with your workflow, your people, and the outcome you need — not a generic template.</p>
+            </div>
+          </div>
+          <div class="app-feature">
+            <div class="app-feature-icon">🔒</div>
+            <div class="app-feature-text">
               <h5>Private by Design</h5>
-              <p>Your data never touches a public cloud. All AI processing occurs within your secure perimeter.</p>
+              <p>Your information stays on your devices and in accounts you own. No ads, no tracking, no selling your data.</p>
             </div>
           </div>
-          <div class="ai-feature">
-            <div class="ai-feature-icon">🏭</div>
-            <div class="ai-feature-text">
-              <h5>Built for Manufacturers</h5>
-              <p>Tailored for SME factories in automotive, aerospace, and defense — not generic enterprise SaaS.</p>
+          <div class="app-feature">
+            <div class="app-feature-icon">🔗</div>
+            <div class="app-feature-text">
+              <h5>Works With Your Tools</h5>
+              <p>Designed to fit alongside the calendars, cloud drives, and systems your team already relies on.</p>
             </div>
           </div>
-          <div class="ai-feature">
-            <div class="ai-feature-icon">📡</div>
-            <div class="ai-feature-text">
-              <h5>Southeast-Focused Rollout</h5>
-              <p>Initial deployment targeting the 28,000+ factories across Alabama, Georgia, Tennessee, and the Carolinas.</p>
-            </div>
-          </div>
-          <div class="ai-feature">
-            <div class="ai-feature-icon">🤝</div>
-            <div class="ai-feature-text">
-              <h5>Hands-On Implementation</h5>
-              <p>We don't just sell software — we partner with you through installation, training, and ongoing optimization.</p>
+          <div class="app-feature">
+            <div class="app-feature-icon">🤝</div>
+            <div class="app-feature-text">
+              <h5>Hands-On Delivery</h5>
+              <p>We partner with you from concept through launch, training, and ongoing improvement.</p>
             </div>
           </div>
         </div>
@@ -1312,7 +1310,7 @@
           <h2 class="section-title">Ready to Elevate Your Enterprise?</h2>
           <div class="gold-line"></div>
           <h3 class="contact-info" style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:300;font-style:italic;color:var(--gold-pale);margin-bottom:2rem;line-height:1.6;">
-            Tell us about your project — consulting, training, systems design, or our upcoming AI infrastructure. We'll respond promptly.
+            Tell us about your project — consulting, training, systems design, or custom app development. We'll respond promptly.
           </h3>
 
           <div class="contact-detail">
@@ -1325,13 +1323,7 @@
         </div>
 
         <div>
-          <!-- 
-            CONTACT FORM SETUP — FORMSPREE:
-            1. Go to https://formspree.io and sign up with your Gmail
-            2. Create a new form — copy your unique Form ID (looks like "xabc1234")
-            3. Replace "YOUR_FORMSPREE_ID" below with that ID
-            4. Formspree will email all submissions to rkj.globalenterprises@gmail.com
-          -->
+          <!-- Contact form submissions are delivered through Formspree. -->
           <form
             class="contact-form"
             action="https://formspree.io/f/xgonngyr"
@@ -1372,7 +1364,7 @@
                 <option>Analytical & SPC Solutions</option>
                 <option>Custom Training Package</option>
                 <option>Systems Creation & Optimization</option>
-                <option>Secure AI Infrastructure (Waitlist)</option>
+                <option>Custom App Development</option>
                 <option>Multiple Services / Not Sure Yet</option>
               </select>
             </div>
@@ -1420,12 +1412,15 @@
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="#about">About</a>
           <a href="#services">Services</a>
-          <a href="#ai">AI Initiative</a>
+          <a href="#apps">App Development</a>
           <a href="#contact">Contact</a>
         </nav>
       </div>
       <div class="footer-bottom">
         <p class="footer-copy">&copy; <span id="year"></span> RKJ Global Enterprises. All rights reserved.</p>
+        <nav class="footer-links" aria-label="Legal">
+          <a href="exec-planner/privacy/">Exec Planner Privacy Policy</a>
+        </nav>
       </div>
     </div>
   </footer>
@@ -1433,7 +1428,7 @@
   <!-- ============================
        JAVASCRIPT
   ============================ -->
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  <script>
     // Footer year
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -1475,14 +1470,27 @@
           successMsg.style.display = 'block';
           setTimeout(() => successMsg.style.display = 'none', 6000);
         } else {
-          alert('There was an issue sending your message. Please email us directly at rkj.globalenterprises@gmail.com');
+          alert('There was an issue sending your message. Please try again in a few minutes.');
         }
       } catch {
-        alert('There was a network error. Please email us directly at rkj.globalenterprises@gmail.com');
+        alert('There was a network error. Please check your connection and try again.');
       }
     });
 
     // Intersection Observer for fade-in animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.
+    const revealEls = document.querySelectorAll('.stat-card, .service-card, .why-card, .app-feature');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+    }
+  </script>
+
+</body>
+</html>
